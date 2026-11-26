@@ -77,6 +77,14 @@
     color: var(--text); border: 1px solid var(--line); background: var(--panel); }
   .secondary:hover { text-decoration: none; border-color: var(--faint); }
   .release-note { color: var(--muted); font-size: 14px; margin-top: 14px; min-height: 1.5em; }
+  /* Shown only while the newest release is not notarised by Apple. */
+  .first-open { max-width: 580px; margin: 18px auto 0; text-align: left; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 16px 22px; box-shadow: var(--shadow); font-size: 15px; scroll-margin-top: 90px; }
+  .first-open strong { display: block; margin-bottom: 4px; }
+  .first-open p { margin: 0 0 8px; color: var(--muted); }
+  .first-open ol { margin: 0; padding-left: 1.3em; }
+  .first-open li { margin: 4px 0; }
+  .first-open[hidden], .first-open-link[hidden] { display: none; }
   .needs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
   .needs li { background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
   .hero-shot { margin: 56px auto 0; max-width: 1180px; }
@@ -232,6 +240,16 @@
         <a class="secondary" href="#how">See how it works</a>
       </div>
       <div class="release-note" id="release-note">Looking for the latest release…</div>
+      <div class="first-open" id="first-open" hidden>
+        <strong>Opening Stow the first time</strong>
+        <p>This version is not notarised by Apple yet, so macOS asks you to approve it once. A notarised version is coming.</p>
+        <ol>
+          <li>Open the disk image, drag Stow to Applications and open it. macOS says it could not verify Stow: click <b>Done</b>.</li>
+          <li>Open System Settings › <b>Privacy &amp; Security</b> and scroll down to Security.</li>
+          <li>Next to “Stow” was blocked, click <b>Open Anyway</b> and confirm.</li>
+        </ol>
+        <p style="margin: 8px 0 0">After that, Stow opens like any other app.</p>
+      </div>
       <ul class="needs">
         <li>macOS 27</li><li>Apple silicon</li><li>Apple Intelligence on</li><li>Free, no account</li>
       </ul>
@@ -519,6 +537,7 @@
           Download for Mac
         </a>
       </div>
+      <p class="release-note first-open-link" hidden><a href="#first-open">Opening Stow the first time</a></p>
     </div>
   </section>
 </main>
@@ -554,7 +573,14 @@
       for (const button of buttons) { button.href = dmg.browser_download_url; button.removeAttribute("aria-disabled"); }
       const size = (dmg.size / 1048576).toFixed(1);
       const date = new Date(release.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-      note.textContent = `${release.name || release.tag_name} · ${size} MB · ${date} · signed and notarised by Apple`;
+      // A release whose notes say it is not notarised gets the steps to approve it once.
+      const notarised = !/not notarised/i.test(release.body || "");
+      note.textContent = `${release.name || release.tag_name} · ${size} MB · ${date} · ` +
+        (notarised ? "signed and notarised by Apple" : "signed, not yet notarised by Apple");
+      if (!notarised) {
+        document.getElementById("first-open").hidden = false;
+        for (const link of document.querySelectorAll(".first-open-link")) link.hidden = false;
+      }
     } catch {
       for (const button of buttons) {
         if (button.classList.contains("small-download")) { button.href = "#top"; continue; }
