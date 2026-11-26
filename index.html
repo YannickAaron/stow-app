@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stow for Mac</title>
+<meta name="description" content="Stow reads your files, works out what each one is about, and puts them in the right folders. On your Mac, with Apple's on-device model. Free.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #fbfbfd; --panel: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e5e8;
+    --accent: #12708a; --accent-text: #ffffff; --accent-soft: #e5f3f6; --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 8px 24px rgb(0 0 0 / 6%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111214; --panel: #1b1c1f; --text: #f2f2f4; --muted: #a2a5ab; --line: #2c2e33;
+      --accent: #3fb5c9; --accent-text: #08262c; --accent-soft: #15333a; --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 0 16px 64px; }
+  a { color: var(--accent); }
+  header.hero { text-align: center; padding: 72px 0 40px; }
+  .hero img { width: 128px; height: 128px; }
+  h1 { font-size: clamp(40px, 7vw, 60px); line-height: 1.05; margin: 16px 0 12px; letter-spacing: -0.02em; }
+  .tagline { font-size: clamp(19px, 2.6vw, 23px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .download { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-text);
+    text-decoration: none; font-weight: 600; padding: 14px 26px; border-radius: 999px; font-size: 18px; border: 0; }
+  .download[aria-disabled="true"] { background: var(--line); color: var(--muted); cursor: default; }
+  .release-note { color: var(--muted); font-size: 14px; margin-top: 12px; min-height: 1.5em; }
+  .needs { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+  .needs li { background: var(--accent-soft); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  section { margin-top: 56px; }
+  h2 { font-size: 28px; letter-spacing: -0.01em; margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .steps { counter-reset: step; display: grid; gap: 12px; padding: 0; list-style: none; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+  .steps li::before { content: counter(step); width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 15px; margin-top: 1px; }
+  .example { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; overflow-x: auto;
+    font: 14px/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); white-space: pre; }
+  .example b { color: var(--text); font-weight: 600; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img src="icon.png" alt="" width="128" height="128">
+    <h1>Stow</h1>
+    <p class="tagline">Your files, in the right folders. Stow reads each file, works out what it is about, and puts it where it belongs. On your Mac, with Apple's on-device model.</p>
+    <a class="download" id="download" href="#" aria-disabled="true">Download for Mac</a>
+    <div class="release-note" id="release-note">Looking for the latest release…</div>
+    <ul class="needs">
+      <li>macOS 27</li><li>Apple silicon</li><li>Apple Intelligence on</li><li>Free</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Understands your files</h3><p>Invoices, contracts, tickets, payslips, photos, installers: what each is, who it is from, what it belongs to, and when.</p></div>
+      <div class="card"><h3>Builds on your folders</h3><p>New files go where their kind already lives. Your own folders stay as they are, and a folder you renamed keeps your name.</p></div>
+      <div class="card"><h3>Nothing moves without you</h3><p>You see the whole proposal first, at three levels of detail. Every run can be undone with one click.</p></div>
+      <div class="card"><h3>Keeps folders tidy</h3><p>Watch Downloads: new files get a place as they arrive, and the menu bar tells you when they are ready to file.</p></div>
+      <div class="card"><h3>Answers questions</h3><p>“When does the lease start?” “All hosting invoices from 2025.” Answered from your files, naming the ones it used.</p></div>
+      <div class="card"><h3>Knows who is in your photos</h3><p>Faces are grouped on your Mac. Name a group once, and its photos are found by that name.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>From a messy folder to this</h2>
+    <div class="example"><b>Finance/</b>
+  Hosting and Cloud/   2026-10-01 Hetzner Rechnung R0102457.pdf
+                       2026-11-01 Hetzner Invoice R0106631.pdf      <span>was scan_0042.pdf</span>
+  Salary/              2026-09 Lumen Labs Entgeltabrechnung.pdf
+<b>Home/</b>
+  Calle Mayor 12/      the lease and the garage contract
+<b>Travel/</b>
+  2026-08 Lisbon/      train ticket, flight, hotel booking
+    Photos/            the photos taken during the trip
+<b>Work/</b>
+  Atlas/               offer, kickoff notes, weekly update, budget</div>
+    <p style="color:var(--muted); font-size:15px">A real proposal for Stow's built-in sample files, which are fictional. Try them first: nothing of yours is touched.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><div><b>Read.</b> Stow reads text from documents and scans, and looks at pictures: dates, places, faces. Passwords and recovery codes are never read.</div></li>
+      <li><div><b>Understand.</b> Apple's on-device model names what each file is and what it belongs to. Stow's own rules check every answer.</div></li>
+      <li><div><b>Propose.</b> A folder structure appears, built on what you already have. Rename folders, move files, pin rules like “always file Swisscom here”.</div></li>
+      <li><div><b>Apply, or undo.</b> Files move only when you say so, and History puts any run back exactly as it was.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Private by design</h2>
+    <div class="grid">
+      <div class="card"><h3>On your Mac only</h3><p>Stow uses the language model built into macOS. Your files and what Stow learns about them never leave the Mac, and there is no account.</p></div>
+      <div class="card"><h3>Your data, your call</h3><p>Everything Stow knows lives in one folder. Settings shows where, and Delete All Data removes it after you type DELETE.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Stow says Apple Intelligence is not ready</summary>
+      <p>Turn on Apple Intelligence in System Settings. On many Macs, Siri must be set to the same language as the Mac: if the Mac is in English and Siri in Spanish, the on-device model stays off. Stow shows the exact fix when it starts. Until then it sorts by file names, types and its own rules.</p></details>
+    <details><summary>Does Stow delete or overwrite files?</summary>
+      <p>No. It only moves files, never onto an existing file, and only after you approve. Files changed since Stow read them are left alone, and every run can be undone from History.</p></details>
+    <details><summary>Which files does it leave alone?</summary>
+      <p>Files in your own folders (unless you ask it to sort them again), code projects, downloads still in progress, files only in iCloud, and anything that looks like passwords or keys.</p></details>
+    <details><summary>What does it cost?</summary>
+      <p>Nothing. Stow is free.</p></details>
+  </section>
+
+  <footer>Stow for Mac · <a href="https://github.com/YannickAaron/stow-app/releases">All releases</a></footer>
+</main>
+<script>
+  // The newest release in this repository, if there is one: its disk image becomes the download.
+  (async () => {
+    const button = document.getElementById("download");
+    const note = document.getElementById("release-note");
+    try {
+      const response = await fetch("https://api.github.com/repos/YannickAaron/stow-app/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
+      if (!response.ok) throw new Error("no release");
+      const release = await response.json();
+      const dmg = (release.assets || []).find(a => a.name.endsWith(".dmg"));
+      if (!dmg) throw new Error("no disk image");
+      button.href = dmg.browser_download_url;
+      button.removeAttribute("aria-disabled");
+      const size = (dmg.size / 1048576).toFixed(1);
+      const date = new Date(release.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+      note.textContent = `${release.name || release.tag_name} · ${size} MB · ${date} · signed and notarised by Apple`;
+    } catch {
+      button.removeAttribute("href");
+      note.textContent = "The first release is coming soon.";
+    }
+  })();
+</script>
+</body>
+</html>
